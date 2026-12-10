@@ -4023,3 +4023,50 @@ GROUP BY CustomerID;
 - Displays this flag in a new column called `Over30`.
 - As an added bonus, the `COUNT(*) AS Total Orders` line displays the total number of orders for that customer.  This is simply to allow us to compare that customer's number of orders that were over 30 *out of* the total number of orders.
 - We `GROUP BY` the CustomerID so that we can see the results distilled down to each unique customer.
+
+## Disk Storage Types
+
+1. Temp
+2. System Catalog
+3. User
+
+
+### User Storage
+
+The main content of the database.  The actual data that users care about.
+
+
+### System Catalog Storage (Metadata)
+
+The database's internal storage for its own information (metadata).  A blueprint that keeps track of everything about the database itself, not the user data.
+
+
+#### Information Schema
+
+The metadata can be found in a special hidden schema called the "information schema."  This is a system-defined schema with built-in views that provide infor about the database, like tables and columns.
+
+You can access it like this:
+
+```
+SELECT *
+FROM INFORMATION_SCHEMA.<INSERT NAME HERE>
+```
+
+You can go in and clean up column names, etc. in the database.  Or it can be helpful to just browse to see what's in there, like this:
+
+```
+SELECT
+DISTINCT TABLE_NAME
+FROM INFORMATION_SCHEMA.COLUMNS;
+```
+
+This will return a list of all the unique table names in the database.
+
+
+### Temporary Storage
+
+Space used by the database for short-term tasks, like processing queries or sorting data.  (Once these tasks are done, the storage is cleared.)
+
+You can find this inside the `System Databases` > `temdb` directory.
+
+When you run a query, SQL checks this cache first.  If it's not already there, it checks the user storage.
