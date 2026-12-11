@@ -4070,3 +4070,33 @@ Space used by the database for short-term tasks, like processing queries or sort
 You can find this inside the `System Databases` > `temdb` directory.
 
 When you run a query, SQL checks this cache first.  If it's not already there, it checks the user storage.
+
+
+## Subqueries
+
+Works similarly to JavaScript scoping.  Once the results of the subquery are used by the main query, the subquery is discarded.  Also, you cannot access the subquery outside of the main query; it is scoped only to its parent (main) query.
+
+Subqueries allow you to break your queries apart into steps, each one preparing the data for the following step, rather than one large, complex query.  You can nest multiple queries within each other.
+
+
+### Types of Subqueries
+
+1. Non-Correlated Subquery (independent from the main query)
+2. Correlated Subquery (dependent on the main query)
+
+
+### Types of Results
+
+#### Scalar Subqueries
+
+Returns one single value.
+
+
+#### Row Subqueries
+
+Returns multiple rows.
+
+
+#### Table Subqueries
+
+Returns multiple rows *and* multiple columns.
