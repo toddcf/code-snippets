@@ -4105,7 +4105,18 @@ Output will be one row with one column, and therefore one value -- a scalar quer
 
 #### Row Subqueries
 
-Returns multiple rows.
+Returns multiple rows with a *single* column.
+
+
+##### Example
+
+```
+SELECT
+CustomerID
+FROM Sales.Orders;
+```
+
+Output will be multiple rows of *one* column -- all the Customer IDs.
 
 
 #### Table Subqueries
