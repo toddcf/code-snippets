@@ -4080,6 +4080,13 @@ Subqueries allow you to break your queries apart into steps, each one preparing 
 
 Remember, when writing your syntax, you can highlight just the subquery in SQL Server Management Studio and execute it, and the results will show you just the highlighted portion.  This is helpful for debugging or working step by step.
 
+Order of Operations:
+
+1. The database executes the subquery first (not the main query).
+2. The "intermediate results" of the subquery are temporarily stored in the cache.
+3. The database then executes the main query.  The main query interacts with the "intermediate results" of the subquery in the cache, which is faster than searching the entire database.
+4. Once the main query is finished executing, the results are returned to the user and the cache is cleared.
+
 
 ### Types of Subqueries
 
