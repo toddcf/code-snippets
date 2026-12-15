@@ -4134,3 +4134,22 @@ FROM Sales.Orders;
 ```
 
 Output will be multiple rows, each with two columns: `OrderID` and `OrderDate`.
+
+
+### Using Subqueries in the FROM Clause
+
+Using a subquery in the FROM clause creates a temporary table for use in the main query.  It's a way of preparing the data from the entire database before using it for the main query -- the query you actually want to do.
+
+Instead of putting a table name in the `FROM` clause, we put another SQL query there.  It goes inside parentheses.  And then we add an alias for these subquery results.  (This is required for SQL server, but optional for many other databases.)
+
+
+#### Syntax
+
+```
+SELECT
+	Column1,
+	Column2
+FROM (
+	SELECT column FROM table1 WHERE condition
+) AS alias
+```
