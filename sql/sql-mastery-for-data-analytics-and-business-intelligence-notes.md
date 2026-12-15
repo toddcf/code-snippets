@@ -4074,18 +4074,22 @@ When you run a query, SQL checks this cache first.  If it's not already there, i
 
 ## Subqueries
 
-Works similarly to JavaScript scoping.  Once the results of the subquery are used by the main query, the subquery is discarded.  Also, you cannot access the subquery outside of the main query; it is scoped only to its parent (main) query.
+A subquery is a full query nested inside the main query.  It is a way of preparing the data from the entire database before using it for the main query -- the query you actually want to do.
 
-Subqueries allow you to break your queries apart into steps, each one preparing the data for the following step, rather than one large, complex query.  You can nest multiple queries within each other.
+Subqueries allow you to break your queries apart into steps -- each one preparing the data for the following step -- rather than one large, complex query.  You can nest multiple queries within each other.
 
-Remember, when writing your syntax, you can highlight just the subquery in SQL Server Management Studio and execute it, and the results will show you just the highlighted portion.  This is helpful for debugging or working step by step.
+Subqueries go inside parentheses, and in SQL Server are required to have aliases.  (Aliases are optional in many other database systems.)
 
 Order of Operations:
 
-1. The database executes the subquery first (not the main query).
+1. The database executes the subquery first (not the main query).  (Similar to math, parentheses are executed first.)
 2. The "intermediate results" of the subquery are temporarily stored in the cache.
 3. The database then executes the main query.  The main query interacts with the "intermediate results" of the subquery in the cache, which is faster than searching the entire database.
 4. Once the main query is finished executing, the results are returned to the user and the cache is cleared.
+
+SCOPING NOTE: Works similarly to JavaScript scoping.  You cannot access the subquery outside of the main query; it is scoped only to its parent query.
+
+DEVELOPER NOTE: Remember, when writing your syntax, you can highlight just the subquery in SQL Server Management Studio and execute it, and the results will show you just the highlighted portion.  This is helpful for debugging or working step by step.
 
 
 ### Types of Subqueries
@@ -4147,9 +4151,7 @@ Output will be multiple rows, each with two columns: `OrderID` and `OrderDate`.
 
 ### Using Subqueries in the FROM Clause
 
-Using a subquery in the FROM clause creates a temporary table for use in the main query.  It's a way of preparing the data from the entire database before using it for the main query -- the query you actually want to do.
-
-Instead of putting a table name in the `FROM` clause, we put another SQL query there.  It goes inside parentheses.  And then we add an alias for these subquery results.  (This is required for SQL server, but optional for many other databases.)
+Instead of putting a table name in the `FROM` clause, we put another SQL query there.
 
 
 #### Syntax
@@ -4209,3 +4211,20 @@ FROM (
 4. Next we create the main (outer) query.  We select all (`*`), then `RANK` the results by `TotalSales` in descending order.  We give this new column an alias of `CustomerRank`.  All of this is pulled from the "intermediate result" of the subquery.
 
 The output includes a new column called `TotalSales`, which is grouped by each customer.  These results are sorted in descending order, so they start with the highest total sales and descend to the lowest.  And in another new column called `CustomerRank`, the customer with the highest sales gets a rank of `1`, and this number counts up in each subsequent row.
+
+
+### Using Subqueries in the SELECT Clause
+
+Used to aggregate data side by side with the main query's data, allowing for direct comparison.
+
+
+#### Syntax
+
+Nest another full query within the `SELECT` clause, inside parentheses:
+
+```
+SELECT
+	Column1,
+	(SELECT column FROM table1 WHERE condition)
+FROM table1
+```
