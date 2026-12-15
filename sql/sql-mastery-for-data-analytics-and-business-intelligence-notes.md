@@ -4122,3 +4122,15 @@ Output will be multiple rows of *one* column -- all the Customer IDs.
 #### Table Subqueries
 
 Returns multiple rows *and* multiple columns.
+
+
+##### Example
+
+```
+SELECT
+OrderID,
+OrderDate
+FROM Sales.Orders;
+```
+
+Output will be multiple rows, each with two columns: `OrderID` and `OrderDate`.
