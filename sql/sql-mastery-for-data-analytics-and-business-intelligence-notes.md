@@ -4198,7 +4198,7 @@ FROM (
 
 1. First we write the subquery (inner query) that selects the columns we want and totals up the sales in a new column.  This comes `FROM` the `Sales.Orders` table.
 2. We group this by `CustomerID`.
-3. All of that gets nested inside a subquery and given an alias of `CustomerTotalSales`.
-4. Next we create the main (outer) query.  We select all (`*`), then `RANK` the results by `TotalSales` in descending order.  We give this new column an alias of `CustomerRank`.
+3. All of that gets nested inside a subquery and given an alias of `CustomerTotalSales`.  This is the "intermediate result."
+4. Next we create the main (outer) query.  We select all (`*`), then `RANK` the results by `TotalSales` in descending order.  We give this new column an alias of `CustomerRank`.  All of this is pulled from the "intermediate result" of the subquery.
 
 The output includes a new column called `TotalSales`, which is grouped by each customer.  These results are sorted in descending order, so they start with the highest total sales and descend to the lowest.  And in another new column called `CustomerRank`, the customer with the highest sales gets a rank of `1`, and this number counts up in each subsequent row.
