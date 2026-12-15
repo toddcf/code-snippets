@@ -4089,7 +4089,18 @@ Subqueries allow you to break your queries apart into steps, each one preparing 
 
 #### Scalar Subqueries
 
-Returns one single value.
+Returns one single value.  Usually accomplished by using aggregations.
+
+
+##### Example
+
+```
+SELECT
+AVG(Sales)
+FROM Sales.Orders;
+```
+
+Output will be one row with one column, and therefore one value -- a scalar query.
 
 
 #### Row Subqueries
