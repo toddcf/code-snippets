@@ -4157,7 +4157,7 @@ FROM (
 ```
 
 
-##### Example
+##### Example 1
 
 Find the products that have a price higher than the average price of all products:
 
@@ -4177,3 +4177,28 @@ WHERE Price > AvgPrice;
 1. First we write the subquery (inner query) that selects the columns we want and aggregates the average price from the `Sales.Products` table.  Note that the aggregate requires an alias, which in this case we have named `AvgPrice`.
 2. Then we wrap it inside the main query and select everything from it (`SELECT *`).
 3. Then, at the end, *outside* the subquery once again, we use the `WHERE` clause to filter for just the prices that are higher than the average price -- and we use the alias we created for the average price.
+
+
+##### Example 2
+
+Rank customers based on their total number of sales:
+
+```
+SELECT
+	*,
+	RANK() OVER (ORDER BY TotalSales DESC) AS CustomerRank
+FROM (
+	SELECT
+		CustomerID,
+		SUM(Sales) AS TotalSales
+	FROM Sales.Orders
+	GROUP BY CustomerID
+) AS CustomerTotalSales;
+```
+
+1. First we write the subquery (inner query) that selects the columns we want and totals up the sales in a new column.  This comes `FROM` the `Sales.Orders` table.
+2. We group this by `CustomerID`.
+3. All of that gets nested inside a subquery and given an alias of `CustomerTotalSales`.
+4. Next we create the main (outer) query.  We select all (`*`), then `RANK` the results by `TotalSales` in descending order.  We give this new column an alias of `CustomerRank`.
+
+The output includes a new column called `TotalSales`, which is grouped by each customer.  These results are sorted in descending order, so they start with the highest total sales and descend to the lowest.  And in another new column called `CustomerRank`, the customer with the highest sales gets a rank of `1`, and this number counts up in each subsequent row.
