@@ -4078,6 +4078,8 @@ Works similarly to JavaScript scoping.  Once the results of the subquery are use
 
 Subqueries allow you to break your queries apart into steps, each one preparing the data for the following step, rather than one large, complex query.  You can nest multiple queries within each other.
 
+Remember, when writing your syntax, you can highlight just the subquery in SQL Server Management Studio and execute it, and the results will show you just the highlighted portion.  This is helpful for debugging or working step by step.
+
 
 ### Types of Subqueries
 
@@ -4153,3 +4155,25 @@ FROM (
 	SELECT column FROM table1 WHERE condition
 ) AS alias
 ```
+
+
+##### Example
+
+Find the products that have a price higher than the average price of all products:
+
+```
+SELECT
+	*
+FROM (
+	SELECT
+		ProductID,
+		Price,
+		AVG(Price) OVER () AS AvgPrice
+	FROM Sales.Products
+) AS ProductsTable
+WHERE Price > AvgPrice;
+```
+
+1. First we write the subquery (inner query) that selects the columns we want and aggregates the average price from the `Sales.Products` table.  Note that the aggregate requires an alias, which in this case we have named `AvgPrice`.
+2. Then we wrap it inside the main query and select everything from it (`SELECT *`).
+3. Then, at the end, *outside* the subquery once again, we use the `WHERE` clause to filter for just the prices that are higher than the average price -- and we use the alias we created for the average price.
