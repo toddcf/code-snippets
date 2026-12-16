@@ -4237,6 +4237,41 @@ Yes, a subquery inside the `SELECT` clause must be a *scalar* query, meaning the
 Show the product IDs, names, prices, and total number of orders:
 
 ```
+SELECT
+	ProductID,
+	Product,
+	Price,
+	(SELECT COUNT(*) FROM Sales.Orders) AS TotalOrders
+FROM Sales.Products;
 ```
 
 The "total number of orders" is the portion you have to calculate.  In fact, in this example, the first three properties came from one table, and the fourth property (total number of orders) came from another table.
+
+1. The main query gets the easy stuff from `Sales.Products`:
+
+```
+SELECT
+	ProductID,
+	Product,
+	Price
+FROM Sales.Products;
+```
+
+
+2. Then you can write a separate query to calculate the total number of sales from `Sales.Orders`:
+
+```
+SELECT
+	COUNT(*)
+FROM Sales.Orders;
+```
+
+
+3. Since this returns a single value, it is a scalar query, which means it is possible to nest it inside the `SELECT` clause of the main query.  But first:
+	- Since it is short, you can reduce it to one line of code.
+	- Wrap the entire thing in parentheses.
+	- Add an alias at the end (outside the parentheses).
+
+```
+(SELECT COUNT(*) FROM Sales.Orders) AS TotalOrders
+```
