@@ -4220,11 +4220,23 @@ Used to aggregate data side by side with the main query's data, allowing for dir
 
 #### Syntax
 
-Nest another full query within the `SELECT` clause, inside parentheses:
+Nest a *scalar* query within the `SELECT` clause, inside parentheses:
 
 ```
 SELECT
 	Column1,
-	(SELECT column FROM table1 WHERE condition)
+	(SELECT column FROM table1 WHERE condition) AS alias
 FROM table1
 ```
+
+Yes, a subquery inside the `SELECT` clause must be a *scalar* query, meaning the result is a single value.
+
+
+#### Example
+
+Show the product IDs, names, prices, and total number of orders:
+
+```
+```
+
+The "total number of orders" is the portion you have to calculate.  In fact, in this example, the first three properties came from one table, and the fourth property (total number of orders) came from another table.
