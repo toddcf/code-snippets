@@ -4275,3 +4275,48 @@ FROM Sales.Orders;
 ```
 (SELECT COUNT(*) FROM Sales.Orders) AS TotalOrders
 ```
+
+
+### Using Subqueries in the JOIN Clause
+
+Used to prepare the data (filtering or aggregating) before joining it with other tables.
+
+
+#### Example
+
+Show all customer details and find the total orders for each customer.
+
+There are multiple approaches you could take, but using a subquery in the `JOIN` clause is one of them.
+
+1. Break the request into the two separate components it contains:
+	- Show all customer details.  (Will come from the `Sales.Customers` table.)
+	- Find the total orders for each customer.  (Will come from the `Sales.Orders` table.)
+2. Look at each table and figure out which column should be the primary key.  In this case, it will be `CustomerID`.
+3. Write each query separately:
+
+```
+SELECT *
+FROM Sales.Customers;
+
+SELECT
+	CustomerID,
+	COUNT(*) AS TotalOrders
+FROM Sales.Orders
+GROUP BY CustomerID;
+```
+
+4. For the `JOIN`, decide which table should be "left" and which should be "right."  In this case, we want *all* of the data from `Sales.Customers` (so that should be the "left" table) and *filtered* data from `Sales.Orders` (so that should be the "right" table).  So we will use `LEFT JOIN` to combine the two tables.
+5. This means wrapping the second query in parentheses to make it a subquery, and giving both tables an alias so that they can be referenced in the `ON` clause at the end:
+
+```
+SELECT *
+FROM Sales.Customers AS Customers
+LEFT JOIN (
+	SELECT
+		CustomerID,
+		COUNT(*) AS TotalOrders
+	FROM Sales.Orders
+	GROUP BY CustomerID
+) AS Orders
+ON Customers.CustomerID = Orders.CustomerID;
+```
